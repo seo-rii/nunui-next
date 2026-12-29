@@ -6,7 +6,6 @@
 	import Render from '$lib/etc/Render.svelte';
 	import LinearProgress from '$lib/progress/LinearProgress.svelte';
 	import SelectSearch from '$lib/form/SelectSearch.svelte';
-	import List from '$lib/list/List.svelte';
 	import OneLine from '$lib/list/OneLine.svelte';
 	import TwoLine from '$lib/list/TwoLine.svelte';
 	import type {
@@ -301,6 +300,7 @@
 <div
 	{id}
 	class="panel"
+	data-paper-no-drag
 	style:min-width={minWidth}
 	style:max-height={maxHeight}
 	bind:this={panelElement}
@@ -324,7 +324,7 @@
 		</div>
 	{/if}
 
-	<List class="options">
+	<div class="options">
 		{#if beforeOptionsSnippet}
 			{@render beforeOptionsSnippet()}
 		{/if}
@@ -418,7 +418,7 @@
 		{#if afterOptionsSnippet}
 			{@render afterOptionsSnippet()}
 		{/if}
-	</List>
+	</div>
 </div>
 
 <style>
@@ -427,14 +427,24 @@
 		flex-direction: column;
 		width: 100%;
 		max-width: 100%;
+		min-height: 0;
 	}
 
 	.options {
+		display: flex;
+		flex-direction: column;
+		min-height: 0;
 		padding: 4px 0;
-		overflow: auto;
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+	}
+
+	.options > :global(*) {
+		flex-shrink: 0;
 	}
 
 	.loading {
+		flex-shrink: 0;
 		height: 4px;
 		margin-bottom: -4px;
 		position: relative;

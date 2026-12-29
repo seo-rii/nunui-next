@@ -304,35 +304,43 @@
 				{@render triggerField()}
 			{/snippet}
 
-			<SelectBody
-				bind:this={body}
-				id={`${id}-panel`}
-				{options}
-				{search}
-				{searchPlaceholder}
-				{emptyText}
-				{noResultText}
-				{filter}
-				{loading}
-				minWidth={panelMinWidth}
-				{maxHeight}
-				open={show}
-				ariaLabel={placeholder || 'Select options'}
-				bind:value
-				bind:query
-				bind:input
-				{optionSnippet}
-				{emptySnippet}
-				{beforeOptionsSnippet}
-				{afterOptionsSnippet}
-				onselect={selectOption}
-				onclose={() => (show = false)}
-			/>
+			<div class="body">
+				<SelectBody
+					bind:this={body}
+					id={`${id}-panel`}
+					{options}
+					{search}
+					{searchPlaceholder}
+					{emptyText}
+					{noResultText}
+					{filter}
+					{loading}
+					minWidth="var(--paper-mobile-width, {panelMinWidth})"
+					{maxHeight}
+					open={show}
+					ariaLabel={placeholder || 'Select options'}
+					bind:value
+					bind:query
+					bind:input
+					{optionSnippet}
+					{emptySnippet}
+					{beforeOptionsSnippet}
+					{afterOptionsSnippet}
+					onselect={selectOption}
+					onclose={() => (show = false)}
+				/>
+			</div>
 		</Paper>
 	{/if}
 </div>
 
 <style>
+	.body {
+		display: flex;
+		flex-direction: column;
+		max-height: var(--paper-mobile-content-height);
+	}
+
 	.root {
 		--select-min-width: 220px;
 		display: inline-block;
