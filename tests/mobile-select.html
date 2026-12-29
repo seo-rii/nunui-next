@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Mobile Select</title>
+	</head>
+	<body style="--surface: white; --on-surface: black; --primary: rebeccapurple">
+		<script type="module">
+			import { mount } from 'svelte';
+			import { Select } from '$lib/index.ts';
+
+			const params = new URLSearchParams(location.search);
+			const options = Array.from({ length: Number(params.get('count') ?? 40) }, (_, value) => ({
+				label: 'Option ' + value,
+				value
+			}));
+			mount(Select, {
+				target: document.body,
+				props: {
+					options,
+					mobile: true,
+					block: params.has('block'),
+					remap: params.has('remap'),
+					search: params.has('search'),
+					placeholder: 'Choose',
+					name: 'choice'
+				}
+			});
+		</script>
+	</body>
+</html>
