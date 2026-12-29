@@ -376,9 +376,9 @@
 		align-items: center;
 		width: 100%;
 		min-width: var(--select-min-width);
-		background: var(--theme-light1);
-		border-bottom: 1px solid var(--theme-light4);
-		border-radius: 4px 4px 0 0;
+		background: var(--field-background, var(--theme-light1));
+		border-bottom: var(--field-border, 1px solid var(--theme-light4));
+		border-radius: var(--field-radius, 4px 4px 0 0);
 		cursor: pointer;
 		transition:
 			border-color 0.2s ease,
@@ -391,14 +391,14 @@
 	}
 
 	.background {
-		background: var(--theme-light2);
-		border-bottom: 1px solid var(--theme);
+		background: var(--field-focus-background, var(--theme-light2));
+		border-bottom: var(--field-focus-border, 1px solid var(--theme));
 		position: absolute;
 		top: 0;
 		left: 0;
 		width: 100%;
 		height: 100%;
-		border-radius: 4px 4px 0 0;
+		border-radius: var(--field-radius, 4px 4px 0 0);
 		opacity: 0;
 		transform: scaleX(0);
 		transform-origin: left;

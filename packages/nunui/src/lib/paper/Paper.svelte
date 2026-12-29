@@ -236,11 +236,11 @@
 	}
 
 	.d {
-		padding: 4px;
+		padding: var(--paper-padding, 4px);
 	}
 
 	.m {
-		padding: 12px;
+		padding: var(--sheet-padding, 12px);
 	}
 
 	.dense {

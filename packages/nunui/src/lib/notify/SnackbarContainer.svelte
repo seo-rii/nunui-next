@@ -70,7 +70,7 @@
 <style>
 	main {
 		position: fixed;
-		bottom: 0;
+		bottom: var(--snackbar-offset, 0);
 		left: 0;
 		right: 0;
 		display: flex;
@@ -83,9 +83,14 @@
 
 	article {
 		padding: 12px;
-		background: var(--primary-light1);
-		border-radius: 8px;
-		box-shadow: color-mix(in srgb, var(--on-surface), transparent 80%) 0 2px 5px 0;
+		background: var(--snackbar-background, var(--primary-light1));
+		-webkit-backdrop-filter: var(--snackbar-backdrop, none);
+		backdrop-filter: var(--snackbar-backdrop, none);
+		border-radius: var(--snackbar-radius, 8px);
+		box-shadow: var(
+			--snackbar-shadow,
+			color-mix(in srgb, var(--on-surface), transparent 80%) 0 2px 5px 0
+		);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;

@@ -219,7 +219,9 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		background: rgba(0, 0, 0, 0.5);
+		background: var(--sheet-scrim, rgba(0, 0, 0, 0.5));
+		-webkit-backdrop-filter: var(--sheet-scrim-backdrop, none);
+		backdrop-filter: var(--sheet-scrim-backdrop, none);
 		z-index: 2;
 		opacity: 0;
 		transition: opacity 0.2s;
@@ -232,24 +234,25 @@
 
 	.line {
 		width: 100%;
-		height: 12px;
+		height: var(--sheet-handle-area, 12px);
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		flex: none;
 
 		& .handle {
-			height: 4px;
-			width: 48px;
-			border-radius: 2px;
-			background: var(--on-surface);
-			opacity: 0.5;
+			height: var(--sheet-handle-height, 4px);
+			width: var(--sheet-handle-width, 48px);
+			border-radius: calc(var(--sheet-handle-height, 4px) / 2);
+			background: var(--sheet-handle-color, var(--on-surface));
+			opacity: var(--sheet-handle-opacity, 0.5);
 		}
 	}
 
 	/* Scrolls below the handle, so that nothing has to cover it on a translucent sheet. */
 	.scroll {
 		min-height: 0;
+		padding-bottom: var(--sheet-padding-bottom, 0px);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 	}
@@ -257,20 +260,28 @@
 	main {
 		display: flex;
 		flex-direction: column;
-		box-shadow: 0 0 10px color-mix(in srgb, var(--on-surface) 16%, transparent);
-		background: var(--surface);
-		animation: show 0.15s cubic-bezier(0, 0.75, 0.25, 1);
+		box-shadow: var(
+			--sheet-shadow,
+			0 0 10px color-mix(in srgb, var(--on-surface) 16%, transparent)
+		);
+		background: var(--sheet-background, var(--surface));
+		-webkit-backdrop-filter: var(--sheet-backdrop, none);
+		backdrop-filter: var(--sheet-backdrop, none);
+		animation: show var(--sheet-enter, 0.15s cubic-bezier(0, 0.75, 0.25, 1));
 		position: fixed;
-		bottom: 12px;
-		left: 12px;
-		right: 12px;
-		max-height: calc(100% - 24px);
-		border-radius: 12px;
+		/* The overhang fills the gap below when an overshooting --sheet-enter lifts the sheet. */
+		box-sizing: content-box;
+		padding-bottom: var(--sheet-overhang, 0px);
+		bottom: calc(var(--sheet-inset, 12px) - var(--sheet-overhang, 0px));
+		left: var(--sheet-inset, 12px);
+		right: var(--sheet-inset, 12px);
+		max-height: var(--sheet-max-height, calc(100% - 24px));
+		border-radius: var(--sheet-radius, 12px);
 		z-index: 3;
 		overflow: hidden;
 
 		&.tr {
-			transform: translate(var(--dx), var(--delta));
+			transform: translate(calc(var(--dx) * var(--sheet-sway, 1)), var(--delta));
 		}
 
 		&.hide {
@@ -296,13 +307,13 @@
 			transform: translate(0, 100%);
 		}
 		to {
-			transform: translate(var(--dx), 0);
+			transform: translate(calc(var(--dx) * var(--sheet-sway, 1)), 0);
 		}
 	}
 
 	@keyframes hide {
 		from {
-			transform: translate(var(--dx), var(--delta));
+			transform: translate(calc(var(--dx) * var(--sheet-sway, 1)), var(--delta));
 		}
 		to {
 			transform: translate(0, 100%);

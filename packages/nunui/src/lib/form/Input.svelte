@@ -142,9 +142,9 @@
 	main {
 		position: relative;
 		display: inline-flex;
-		background: var(--theme-light1);
-		border-bottom: 1px solid var(--theme-light4);
-		border-radius: 4px 4px 0 0;
+		background: var(--field-background, var(--theme-light1));
+		border-bottom: var(--field-border, 1px solid var(--theme-light4));
+		border-radius: var(--field-radius, 4px 4px 0 0);
 		align-items: center;
 
 		&.block {
@@ -153,7 +153,7 @@
 
 		&.plain {
 			border-bottom: none;
-			border-radius: 6px;
+			border-radius: var(--field-plain-radius, 6px);
 		}
 
 	}
@@ -174,14 +174,14 @@
 	}
 
 	.background {
-		background: var(--theme-light2);
-		border-bottom: 1px solid var(--theme);
+		background: var(--field-focus-background, var(--theme-light2));
+		border-bottom: var(--field-focus-border, 1px solid var(--theme));
 		position: absolute;
 		top: 0;
 		left: 0;
 		width: 100%;
 		height: 100%;
-		border-radius: 4px 4px 0 0;
+		border-radius: var(--field-radius, 4px 4px 0 0);
 		opacity: 0;
 		transform: scaleX(0);
 		transform-origin: left;
@@ -207,7 +207,7 @@
 		left: 0;
 		user-select: none;
 		transition: all 0.2s ease;
-		transform: translate(0.7em, 0.8em);
+		transform: translate(var(--field-label-x, 0.7em), 0.8em);
 		transform-origin: 0 0;
 		z-index: 1;
 		opacity: 0.7;
@@ -216,16 +216,16 @@
 
 	main.plain :is(input, textarea) {
 		border-bottom: none;
-		border-radius: 6px;
+		border-radius: var(--field-plain-radius, 6px);
 	}
 
 	main.plain .background {
 		border-bottom: none;
-		border-radius: 6px;
+		border-radius: var(--field-plain-radius, 6px);
 	}
 
 	main :is(input, textarea):focus ~ label,
 	main :is(input, textarea):not(:placeholder-shown) ~ label {
-		transform: translate(0.7em, 0.26em) scale(0.72);
+		transform: translate(var(--field-label-x, 0.7em), 0.26em) scale(0.72);
 	}
 </style>

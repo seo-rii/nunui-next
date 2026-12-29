@@ -129,9 +129,9 @@
 					transition: all 0.2s;
 
 					& :global(*) {
-						font-size: calc(var(--size) * 0.7);
-						line-height: calc(var(--size) * 0.7);
-						--weight: 300;
+						font-size: calc(var(--size) * var(--icon-button-scale, 0.7));
+						line-height: calc(var(--size) * var(--icon-button-scale, 0.7));
+						--weight: var(--icon-button-weight, 300);
 					}
 
 					&.flat {
