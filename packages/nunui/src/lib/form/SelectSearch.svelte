@@ -29,9 +29,12 @@
 
 <style>
 	.root {
-		padding: 8px;
-		background: var(--surface);
-		border-bottom: 1px solid color-mix(in srgb, var(--on-surface), transparent 88%);
+		padding: var(--select-search-padding, 8px);
+		background: var(--select-search-background, var(--surface));
+		border-bottom: var(
+			--select-search-border,
+			1px solid color-mix(in srgb, var(--on-surface), transparent 88%)
+		);
 	}
 
 	.root.sticky {

@@ -187,7 +187,9 @@
 		top: 0;
 		left: 0;
 		right: 0;
-		background: rgba(0, 0, 0, 0.5);
+		background: var(--dialog-scrim, rgba(0, 0, 0, 0.5));
+		-webkit-backdrop-filter: var(--dialog-scrim-backdrop, none);
+		backdrop-filter: var(--dialog-scrim-backdrop, none);
 		display: grid;
 		place-items: center;
 		z-index: 1001;
@@ -195,13 +197,16 @@
 
 	.dialog {
 		grid-area: 1 / 1;
-		padding: 18px;
-		background: var(--primary-light1);
-		border-radius: 12px;
-		box-shadow: color-mix(in srgb, var(--on-surface), transparent 80%) 0 2px 5px 0;
+		padding: var(--dialog-padding, 18px);
+		background: var(--dialog-background, var(--primary-light1));
+		border-radius: var(--dialog-radius, 12px);
+		box-shadow: var(
+			--dialog-shadow,
+			color-mix(in srgb, var(--on-surface), transparent 80%) 0 2px 5px 0
+		);
 		justify-content: center;
-		min-width: min(calc(100svw - 48px), var(--mw, 500px));
-		max-width: calc(100svw - 48px);
+		min-width: min(calc(100svw - var(--dialog-gap, 48px)), var(--mw, 500px));
+		max-width: calc(100svw - var(--dialog-gap, 48px));
 		max-height: calc(100svh - 56px);
 		overflow-y: auto;
 		position: relative;
@@ -219,7 +224,7 @@
 	}
 
 	.text {
-		color: color-mix(in srgb, var(--primary-dark3), transparent 20%);
+		color: var(--dialog-color, color-mix(in srgb, var(--primary-dark3), transparent 20%));
 	}
 
 	.act {

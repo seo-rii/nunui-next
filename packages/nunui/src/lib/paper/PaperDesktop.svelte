@@ -369,11 +369,16 @@
 
 <style>
 	main {
-		box-shadow: 0 0 10px color-mix(in srgb, var(--on-surface) 16%, transparent);
-		background: var(--surface);
+		box-shadow: var(
+			--paper-shadow,
+			0 0 10px color-mix(in srgb, var(--on-surface) 16%, transparent)
+		);
+		background: var(--paper-background, var(--surface));
+		-webkit-backdrop-filter: var(--paper-backdrop, none);
+		backdrop-filter: var(--paper-backdrop, none);
 		width: max-content;
 		position: absolute;
-		border-radius: 12px;
+		border-radius: var(--paper-radius, 12px);
 		translate: var(--paper-translate-x, 0) var(--paper-translate-y, 0);
 
 		z-index: var(--paper-z-index, 3);
@@ -383,7 +388,7 @@
 		pointer-events: none;
 
 		&.ready {
-			animation: show 0.15s cubic-bezier(0, 0.75, 0.25, 1);
+			animation: show var(--paper-enter, 0.15s cubic-bezier(0, 0.75, 0.25, 1));
 			opacity: 1;
 			pointer-events: auto;
 		}

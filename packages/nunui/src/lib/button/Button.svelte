@@ -110,7 +110,7 @@
 		color: var(--on-theme);
 		border: none;
 		padding: calc(10px - var(--border, 0px)) calc(20px - var(--border, 0px));
-		border-radius: 12px;
+		border-radius: var(--button-radius, 12px);
 		cursor: pointer;
 		transition:
 			background 0.3s,
@@ -152,7 +152,10 @@
 
 		&:not(.t):not(.o):hover:not(:active):not(:disabled),
 		&:not(.t):not(.o):active:not(:active):not(:disabled) {
-			box-shadow: color-mix(in srgb, var(--on-surface), transparent 70%) 0 4px 8px 0;
+			box-shadow: var(
+				--button-hover-shadow,
+				color-mix(in srgb, var(--on-surface), transparent 70%) 0 4px 8px 0
+			);
 		}
 
 		&:active {
