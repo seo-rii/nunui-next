@@ -91,6 +91,12 @@
 			on(panel, 'touchstart', (e) => {
 				if (!panel) return;
 				e.stopPropagation();
+				// A gesture that starts in a listbox belongs to it, even at its scroll limits.
+				const noDrag = e.target instanceof Element && e.target.closest('[data-paper-no-drag]');
+				if (noDrag && panel.contains(noDrag)) {
+					run = false;
+					return;
+				}
 				const { clientY, clientX } = e.touches[0];
 				const { top, left } = panel.getBoundingClientRect();
 				from = clientY - top;
@@ -127,6 +133,7 @@
 			on(panel, 'touchend', (e) => {
 				e.stopPropagation();
 				run = false;
+				if (!delta && !dx) return;
 				if (delta > 100) show = false;
 				else {
 					const ret = () => {
@@ -138,6 +145,11 @@
 					};
 					requestAnimationFrame(ret);
 				}
+			}),
+			on(panel, 'touchcancel', (e) => {
+				e.stopPropagation();
+				run = false;
+				delta = dx = 0;
 			})
 		];
 		return () => handlers.forEach((h) => h());
@@ -229,7 +241,7 @@
 
 	.line {
 		width: 100%;
-		height: 12px;
+		height: var(--paper-handle-height);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -247,14 +259,20 @@
 	}
 
 	main {
+		--paper-inset: 12px;
+		--paper-handle-height: 12px;
+		--paper-mobile-width: 100%;
+		--paper-mobile-content-height: calc(
+			100dvh - 2 * var(--paper-inset) - var(--paper-handle-height)
+		);
 		box-shadow: 0 0 10px color-mix(in srgb, var(--on-surface) 16%, transparent);
 		background: var(--surface);
 		animation: show 0.15s cubic-bezier(0, 0.75, 0.25, 1);
 		position: fixed;
-		bottom: 12px;
-		left: 12px;
-		right: 12px;
-		max-height: calc(100% - 24px);
+		bottom: var(--paper-inset);
+		left: var(--paper-inset);
+		right: var(--paper-inset);
+		max-height: calc(100% - 2 * var(--paper-inset));
 		border-radius: 12px;
 		z-index: 3;
 		overflow-y: auto;
