@@ -35,6 +35,7 @@
 	let delta = $state(0),
 		dx = $state(0);
 	let tr = $derived(delta || dx);
+	let scroller = $state<HTMLDivElement | null>(null);
 
 	const remapMouseEventTypes = [
 		'click',
@@ -96,7 +97,9 @@
 				from = clientY - top;
 				fx = clientX - left;
 				lastY = clientY;
-				scrollParent = findVerticalScrollParent(e.target, panel);
+				scrollParent = scroller?.contains(e.target as Node)
+					? findVerticalScrollParent(e.target, scroller)
+					: null;
 				run = true;
 				vib = false;
 			}),
@@ -111,7 +114,7 @@
 					run = false;
 					return;
 				}
-				if (panel.scrollTop > 0) {
+				if (scroller && scroller.scrollTop > 0) {
 					run = false;
 					return;
 				}
@@ -205,7 +208,7 @@
 		<div class="line">
 			<div class="handle"></div>
 		</div>
-		<Render {children} />
+		<div class="scroll" bind:this={scroller}><Render {children} /></div>
 	</main>
 </div>
 
@@ -233,9 +236,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		position: sticky;
-		top: 0;
-		background: var(--surface);
+		flex: none;
 
 		& .handle {
 			height: 4px;
@@ -246,7 +247,16 @@
 		}
 	}
 
+	/* Scrolls below the handle, so that nothing has to cover it on a translucent sheet. */
+	.scroll {
+		min-height: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+
 	main {
+		display: flex;
+		flex-direction: column;
 		box-shadow: 0 0 10px color-mix(in srgb, var(--on-surface) 16%, transparent);
 		background: var(--surface);
 		animation: show 0.15s cubic-bezier(0, 0.75, 0.25, 1);
@@ -257,8 +267,7 @@
 		max-height: calc(100% - 24px);
 		border-radius: 12px;
 		z-index: 3;
-		overflow-y: auto;
-		overscroll-behavior: contain;
+		overflow: hidden;
 
 		&.tr {
 			transform: translate(var(--dx), var(--delta));
