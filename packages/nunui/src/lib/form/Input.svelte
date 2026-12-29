@@ -208,6 +208,7 @@
 		user-select: none;
 		transition: all 0.2s ease;
 		transform: translate(0.7em, 0.8em);
+		transform-origin: 0 0;
 		z-index: 1;
 		opacity: 0.7;
 		color: var(--on-surface);
@@ -226,6 +227,5 @@
 	main :is(input, textarea):focus ~ label,
 	main :is(input, textarea):not(:placeholder-shown) ~ label {
 		transform: translate(0.7em, 0.26em) scale(0.72);
-		transform-origin: 0 0;
 	}
 </style>
